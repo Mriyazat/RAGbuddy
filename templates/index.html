@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <title>Chemistry Buddy</title>
+    <link rel="stylesheet" href="/static/css/terminal.css">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+</head>
+<body>
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <span class="btn-close"></span>
+                <span class="btn-minimize"></span>
+                <span class="btn-maximize"></span>
+            </div>
+            <div class="terminal-title">Chemistry Buddy</div>
+            <div class="terminal-timer" id="timer">--:--</div>
+        </div>
+        <div class="terminal-body" id="terminal">
+            <!-- Welcome screen -->
+            <div id="welcome-screen">
+                <div class="output system">
+                    <pre>
+ ██████╗██╗  ██╗███████╗███╗   ███╗    ██████╗ ██╗   ██╗██████╗ ██████╗ ██╗   ██╗
+██╔════╝██║  ██║██╔════╝████╗ ████║    ██╔══██╗██║   ██║██╔══██╗██╔══██╗╚██╗ ██╔╝
+██║     ███████║█████╗  ██╔████╔██║    ██████╔╝██║   ██║██║  ██║██║  ██║ ╚████╔╝ 
+██║     ██╔══██║██╔══╝  ██║╚██╔╝██║    ██╔══██╗██║   ██║██║  ██║██║  ██║  ╚██╔╝  
+╚██████╗██║  ██║███████╗██║ ╚═╝ ██║    ██████╔╝╚██████╔╝██████╔╝██████╔╝   ██║   
+ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝    ╚═════╝  ╚═════╝ ╚═════╝ ╚═════╝    ╚═╝   
+                    </pre>
+                </div>
+                <div class="output info">Welcome to Chemistry Buddy!</div>
+                <div class="output info">Your AI study buddy for first-year chemistry questions.</div>
+                <div class="output">&nbsp;</div>
+                <div class="output system">Select your course to begin (Winter 2026):</div>
+                <div class="course-buttons">
+                    <button class="course-btn" data-course="CHEM1040">CHEM1040</button>
+                    <button class="course-btn" data-course="CHEM1050">CHEM1050</button>
+                </div>
+            </div>
+            
+            <!-- Email prompt (hidden initially) -->
+            <div id="email-screen" style="display: none;">
+                <div class="output system">Enter your UofG email or username (optional, for follow-up if needed):</div>
+                <div class="output info">Your username is the part before @uoguelph.ca (e.g. if your email is mriyazat@uoguelph.ca, type mriyazat)</div>
+                <div class="input-line">
+                    <span class="prompt">email ~ % </span>
+                    <input type="email" id="email-input" placeholder="username@uoguelph.ca (or press Enter to skip)">
+                </div>
+            </div>
+            
+            <!-- Chat area (hidden initially) -->
+            <div id="chat-area" style="display: none;">
+                <div id="faq-list"></div>
+                <div id="messages"></div>
+            </div>
+        </div>
+        
+        <!-- Input area -->
+        <div class="terminal-input" id="input-area" style="display: none;">
+            <button class="faq-toggle-btn" id="faq-toggle" onclick="toggleFAQPopup()" title="Quick Questions">?</button>
+            <span class="prompt" id="prompt">student ~ % </span>
+            <input type="text" id="user-input" placeholder="Type your question or a number..." autocomplete="off">
+            <button class="send-btn" id="send-btn" onclick="submitFromButton()" title="Send">➤</button>
+        </div>
+        
+        <!-- FAQ Popup (hidden by default) -->
+        <div class="faq-popup" id="faq-popup" style="display: none;">
+            <div class="faq-popup-header">
+                <span>Frequently Asked Questions</span>
+                <button onclick="toggleFAQPopup()">&times;</button>
+            </div>
+            <div class="faq-popup-content" id="faq-popup-content"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>

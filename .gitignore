@@ -1,0 +1,39 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# ── Course content (not distributed in this repo) ──────────────────────────
+# Generated knowledge base (built from source_documents via the ingest scripts)
+data/*
+!data/.gitkeep
+
+# Original course PDFs / Word / Excel source documents
+source_documents/*
+!source_documents/.gitkeep
+
+# Runtime output
+conversations/*
+!conversations/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# DocTree temp output
+results/
+
+# Generated project overview
+project_overview.html
